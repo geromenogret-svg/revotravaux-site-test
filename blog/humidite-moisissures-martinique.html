@@ -410,6 +410,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 const WA_NUMBER = '596696381215';
 const WA_DEFAULT_MSG = 'Bonjour REVO TRAVAUX, je souhaite une étude de devis pour mes travaux en Martinique.';
 const WA_ARTISAN_MSG = 'Bonjour, je suis artisan ou entreprise BTP en Martinique et je souhaite rejoindre le réseau de sous-traitance REVO TRAVAUX.';
+// Liens vers REVO Pilotage : le formulaire de devis et la candidature partenaire savent de quelle page vient le visiteur
+const PILOTAGE = 'https://pilotage.revotravaux.fr';
+const PAGE_SRC = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.(html|php)$/, '') || 'accueil';
+const DEVIS_URL = PILOTAGE + '/devis?src=' + encodeURIComponent(PAGE_SRC);
+const PARTENAIRE_URL = PILOTAGE + '/partenaire?src=' + encodeURIComponent(PAGE_SRC);
 let LOGO_COLOR = 'images/site/web/logo-couleur.png';
 let LOGO_WHITE = 'images/site/web/logo-blanc.png';
 
@@ -421,7 +426,7 @@ function buildNav(activeSlug) {
 
   document.getElementById('main-nav').innerHTML = `
     <div class="artisan-banner">
-      <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_ARTISAN_MSG)}" target="_blank">
+      <a href="${PARTENAIRE_URL}" target="_blank" rel="noopener">
         🔨 Entreprises &amp; artisans BTP Martinique ? <span>Devenez partenaire sous-traitant →</span>
       </a>
     </div>
@@ -468,7 +473,7 @@ function buildNav(activeSlug) {
           <a href="faq.html" class="nav-link${activeSlug === 'faq' ? ' active' : ''}">FAQ</a>
           <a href="devis-ia.html" class="nav-link${activeSlug === 'devis-ia' ? ' active' : ''}">🤖 Devis</a>
           <div class="nav-cta">
-            <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_DEFAULT_MSG)}" target="_blank" class="btn btn-primary" style="padding:10px 20px;font-size:0.82rem">Étude de devis gratuite</a>
+            <a href="${DEVIS_URL}" target="_blank" rel="noopener" class="btn btn-primary" style="padding:10px 20px;font-size:0.82rem">Étude de devis gratuite</a>
           </div>
         </div>
         <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
@@ -533,6 +538,7 @@ function buildFooter() {
           <a href="realisations.php" class="footer-link">Réalisations</a>
           <a href="equipe.html" class="footer-link">Notre équipe</a>
           <a href="devis-ia.html" class="footer-link">🤖 Étude de devis</a>
+          <a href="/suivi-chantier/" class="footer-link">Suivre mon chantier</a>
           <a href="blog.php" class="footer-link">Blog</a>
           <a href="faq.html" class="footer-link">FAQ</a>
           <a href="mentions-legales.html" class="footer-link">Mentions légales</a>

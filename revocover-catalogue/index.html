@@ -87,7 +87,7 @@ button,input{font-family:inherit;font-size:16px}
   <form class="ask-f" id="ask">
     <input type="text" id="ref" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code de la référence" aria-label="Code de la référence repérée">
     <button class="btn btn-gold" type="submit">Demander mon devis</button>
-    <a class="btn btn-line" id="form-link" href="/devis-ia.html">Formulaire</a>
+    <a class="btn btn-line" id="wa-link" href="https://wa.me/596696381215" target="_blank" rel="noopener">WhatsApp</a>
   </form>
 </section>
 
@@ -103,16 +103,27 @@ button,input{font-family:inherit;font-size:16px}
 <script>
 (function () {
   var WA = '596696381215';
+  var FORM = 'https://pilotage.revotravaux.fr/devis?src=revocover-catalogue';
   var form = document.getElementById('ask');
   var ref = document.getElementById('ref');
+  var wa = document.getElementById('wa-link');
+  var code = function () { return ref.value.replace(/\s+/g, ' ').trim().toUpperCase(); };
+  var waUrl = function () {
+    var c = code();
+    var text = c
+      ? 'Bonjour, je souhaite un devis Revo Cover pour la référence ' + c + ' (vue dans votre catalogue).'
+      : 'Bonjour, je souhaite un devis Revo Cover. Je n’ai pas encore choisi ma référence.';
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+  };
+  var sync = function () { wa.href = waUrl(); };
+  ref.addEventListener('input', sync);
+  sync();
+  // Le devis passe par le formulaire REVO : la référence y est déjà remplie et la demande arrive directement chez nous
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var code = ref.value.replace(/\s+/g, ' ').trim().toUpperCase();
-    var text = code
-      ? 'Bonjour, je souhaite un devis Revo Cover pour la référence ' + code + ' (vue dans votre catalogue).'
-      : 'Bonjour, je souhaite un devis Revo Cover. Je n’ai pas encore choisi ma référence.';
-    if (typeof gtag === 'function') gtag('event', 'revocover_devis', { reference: code || 'non choisie' });
-    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    var c = code();
+    if (typeof gtag === 'function') gtag('event', 'revocover_devis', { reference: c || 'non choisie' });
+    window.open(FORM + (c ? '&ref=' + encodeURIComponent(c) : ''), '_blank', 'noopener');
   });
 })();
 </script>
