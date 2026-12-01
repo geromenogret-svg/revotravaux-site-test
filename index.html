@@ -429,6 +429,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <span class="zone-chip active">Fort-de-France</span><span class="zone-chip">Le Lamentin</span><span class="zone-chip">Schoelcher</span><span class="zone-chip">Saint-Joseph</span><span class="zone-chip">Le Robert</span><span class="zone-chip">Le François</span><span class="zone-chip">Sainte-Marie</span><span class="zone-chip">Le Marin</span><span class="zone-chip">Les Trois-Îlets</span><span class="zone-chip">Le Diamant</span><span class="zone-chip">Sainte-Anne</span><span class="zone-chip">Le Vauclin</span><span class="zone-chip">La Trinité</span><span class="zone-chip">Rivière-Pilote</span><span class="zone-chip">Ducos</span>
 </div></div></section>
 
+<section class="section-sm" style="background:var(--white)"><div class="container">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+  <div style="background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-xl);padding:28px">
+    <span class="badge badge-warm" style="margin-bottom:12px">Espace client</span>
+    <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:8px">Suivez votre chantier</h3>
+    <p style="color:var(--text-2);font-size:.95rem;margin-bottom:18px">Avancement, photos récentes et travaux à valider : votre chantier a sa page privée.</p>
+    <a href="/suivi-chantier/" class="btn btn-dark">Suivi de chantier →</a>
+  </div>
+  <div style="background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-xl);padding:28px">
+    <span class="badge badge-warm" style="margin-bottom:12px">Revo Cover</span>
+    <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:8px">Revêtements adhésifs</h3>
+    <p style="color:var(--text-2);font-size:.95rem;margin-bottom:18px">Bois, pierre, métal, couleurs unies : relookez portes, meubles et murs sans tout casser.</p>
+    <a href="/revocover-catalogue/" class="btn btn-primary">Catalogue Revo Cover →</a>
+  </div>
+</div>
+</div></section>
+
 <section class="cta-final"><div class="container">
 <h2>Votre projet mérite<br>le <span class="highlight">meilleur</span>.</h2>
 <p>Réalisation, sous-traitance ou coordination : dites-nous ce dont vous avez besoin, on s'occupe du reste.</p>
@@ -485,6 +502,8 @@ function buildNav(activeSlug) {
               <a href="service-renovation-energetique.html" class="dropdown-link">Rénovation énergétique</a>
               <div class="dropdown-label" style="margin-top:8px">AMO / COURTAGE</div>
               <a href="services.html#amo" class="dropdown-link">Coordination de chantier</a>
+              <div class="dropdown-label" style="margin-top:8px">REVO COVER</div>
+              <a href="/revocover-catalogue/" class="dropdown-link">Catalogue Revo Cover</a>
             </div>
           </div>
           <div class="nav-dropdown">
@@ -509,6 +528,13 @@ function buildNav(activeSlug) {
           </div>
           <a href="faq.html" class="nav-link${activeSlug === 'faq' ? ' active' : ''}">FAQ</a>
           <a href="devis-ia.html" class="nav-link${activeSlug === 'devis-ia' ? ' active' : ''}">🤖 Devis</a>
+          <div class="nav-dropdown">
+            <a href="/suivi-chantier/" class="nav-link" style="white-space:nowrap">Clients ▾</a>
+            <div class="nav-dropdown-menu">
+              <a href="/suivi-chantier/" class="dropdown-link">Suivi de chantier</a>
+              <a href="/revocover-catalogue/" class="dropdown-link">Catalogue Revo Cover</a>
+            </div>
+          </div>
           <div class="nav-cta">
             <a href="${DEVIS_URL}" target="_blank" rel="noopener" class="btn btn-primary" style="padding:10px 20px;font-size:0.82rem">Étude de devis gratuite</a>
           </div>
@@ -569,6 +595,7 @@ function buildFooter() {
           <a href="service-cuisine.html" class="footer-link">Cuisine & salle de bain</a>
           <a href="service-renovation-energetique.html" class="footer-link">Rénovation énergétique</a>
           <a href="service-electricite.html" class="footer-link">Électricité & plomberie</a>
+          <a href="/revocover-catalogue/" class="footer-link">Catalogue Revo Cover</a>
           <a href="services.html" class="footer-link">Tous les services</a>
         </div>
         <div><h4>Ressources</h4>
